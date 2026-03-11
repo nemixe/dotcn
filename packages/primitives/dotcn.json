@@ -1,0 +1,68 @@
+{
+  "$schema": "https://dotcn.dev/schema.json",
+  "name": "@dotcn/primitives",
+  "version": "0.0.1",
+  "description": "shadcn-based UI primitives",
+  "basePath": "src",
+  "components": [
+    {
+      "name": "button",
+      "description": "A button component with multiple variants",
+      "category": "form",
+      "files": [
+        {
+          "path": "src/button.tsx",
+          "type": "component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "util"
+        }
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ]
+    },
+    {
+      "name": "input",
+      "description": "A styled input component",
+      "category": "form",
+      "files": [
+        {
+          "path": "src/input.tsx",
+          "type": "component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "util"
+        }
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ]
+    },
+    {
+      "name": "card",
+      "description": "A card container with header, content, and footer",
+      "category": "layout",
+      "files": [
+        {
+          "path": "src/card.tsx",
+          "type": "component"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "util"
+        }
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ]
+    }
+  ]
+}
