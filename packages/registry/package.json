@@ -10,13 +10,14 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@codesandbox/sandpack-react": "^2.20.0",
     "@dotcn/core": "workspace:*",
     "@dotcn/primitives": "workspace:*",
+    "lucide-react": "^0.359.0",
     "next": "14.2.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "shiki": "^1.0.0",
-    "lucide-react": "^0.359.0"
+    "shiki": "^1.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
