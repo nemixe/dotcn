@@ -3,29 +3,14 @@
   "version": "0.0.1",
   "description": "shadcn-based UI primitives for dotcn",
   "type": "module",
-  "main": "./dist/index.js",
-  "module": "./dist/index.mjs",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
       "types": "./dist/index.d.ts"
-    },
-    "./button": {
-      "import": "./dist/button.mjs",
-      "require": "./dist/button.js",
-      "types": "./dist/button.d.ts"
-    },
-    "./input": {
-      "import": "./dist/input.mjs",
-      "require": "./dist/input.js",
-      "types": "./dist/input.d.ts"
-    },
-    "./card": {
-      "import": "./dist/card.mjs",
-      "require": "./dist/card.js",
-      "types": "./dist/card.d.ts"
     }
   },
   "scripts": {

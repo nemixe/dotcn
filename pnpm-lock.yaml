@@ -110,6 +110,9 @@ importers:
       '@dotcn/core':
         specifier: workspace:*
         version: link:../core
+      '@dotcn/primitives':
+        specifier: workspace:*
+        version: link:../primitives
       lucide-react:
         specifier: ^0.359.0
         version: 0.359.0(react@18.3.1)

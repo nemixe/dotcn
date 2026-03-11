@@ -53,7 +53,7 @@ export class GitLabClient {
       throw new Error(`GitLab API error: ${response.status} - ${error}`);
     }
 
-    return response.json();
+    return response.json() as Promise<T>;
   }
 
   /**
