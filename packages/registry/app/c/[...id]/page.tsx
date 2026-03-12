@@ -1,7 +1,13 @@
 "use client";
 
 import { use, useState, useEffect } from "react";
-import { Sandpack, SandpackPreview, SandpackCodeEditor, SandpackLayout } from "@codesandbox/sandpack-react";
+import { 
+  SandpackProvider, 
+  SandpackPreview, 
+  SandpackCodeEditor,
+  SandpackLayout,
+  SandpackConsole
+} from "@codesandbox/sandpack-react";
 import { Copy, Check, ArrowLeft, Code, Eye } from "lucide-react";
 import Link from "next/link";
 
@@ -147,8 +153,9 @@ body {
 }
 `;
 
-export default function ComponentPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params);
+export default function ComponentPage({ params }: { params: Promise<{ id: string[] }> }) {
+  const { id: idParts } = use(params);
+  const id = Array.isArray(idParts) ? idParts.join("/") : idParts;
   const [component, setComponent] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
@@ -189,20 +196,29 @@ export default function ComponentPage({ params }: { params: Promise<{ id: string
   }
 
   const componentFiles = component.files || {};
-  const componentName = id.split("/").pop() || "Component";
+  const rawName = id.split("/").pop() || "Component";
+  const componentName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
 
   // Create Sandpack files with our CSS
   const sandpackFiles: Record<string, string> = {
     "/App.tsx": `
-import ${componentName} from "./components/${componentName.toLowerCase()}.tsx";
+import ${componentName} from "./components/${rawName.toLowerCase()}.tsx";
+import "./styles.css";
 
 export default function App() {
-  return <${componentName} />;
+  return (
+    <div style={{ padding: '20px' }}>
+      <${componentName}>Click me</${componentName}>
+    </div>
+  );
 }
 `,
     "/styles.css": PREVIEW_CSS,
     ...componentFiles,
   };
+
+  const visibleFiles = ["/App.tsx", "/styles.css", ...Object.keys(componentFiles)];
+  const activeFile = Object.keys(componentFiles)[0] || "/App.tsx";
 
   return (
     <div className="min-h-screen bg-white">
@@ -278,26 +294,40 @@ export default function App() {
         </div>
 
         {/* Sandpack */}
-        <div className="border border-gray-200 rounded-xl overflow-hidden">
-          <Sandpack
+        <div className="border border-gray-200 rounded-xl overflow-hidden bg-white">
+          <SandpackProvider
             template="react"
             theme="light"
             files={sandpackFiles}
             options={{
-              showNavigator: false,
-              showTabs: view === "code",
-              showLineNumbers: view === "code",
-              showInlineErrors: true,
-              wrapContent: true,
-              editorHeight: view === "code" ? 500 : 0,
+              visibleFiles: visibleFiles,
+              activeFile: activeFile,
               autorun: true,
+              autoReload: true,
             }}
             customSetup={{
               dependencies: Object.fromEntries(
                 component.dependencies?.map((dep: string) => [dep, "latest"]) || []
               ),
             }}
-          />
+          >
+            <SandpackLayout>
+              {view === "code" && (
+                <SandpackCodeEditor 
+                  showTabs
+                  showLineNumbers
+                  showInlineErrors
+                  wrapContent
+                  style={{ height: 400 }}
+                />
+              )}
+              <SandpackPreview 
+                showNavigator={false}
+                showRefreshButton
+                style={{ height: view === "code" ? 400 : 350, width: view === "code" ? "50%" : "100%" }}
+              />
+            </SandpackLayout>
+          </SandpackProvider>
         </div>
 
         {/* Source files list */}
